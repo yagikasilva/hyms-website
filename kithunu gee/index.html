@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- 🔤 Charset & Mobile -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🏷️ Title (VERY IMPORTANT) -->
+    <title>කිතුණු ගී 🎼 | Sinhala Christian Songs | Worship Songs Sri Lanka</title>
+
+    <!-- 🔥 SEO Core -->
+    <meta name="description"
+        content="සියලුම කිතුණු ගීතිකා, ප්‍රශංසා ගී සහ බැති ගී එකතුව. Sinhala Christian worship songs එකම තැනකින් සවන් දෙන්න.">
+    <meta name="keywords"
+        content="කිතුණු ගී, sinhala christian songs, worship songs sri lanka, praise songs sinhala, kithunu gee, christian music sri lanka">
+    <meta name="author" content="Kithunu Gee">
+    <meta name="robots" content="index, follow">
+
+    <!-- 🌐 Language -->
+    <meta http-equiv="content-language" content="si-LK">
+
+    <!-- 🔗 Canonical -->
+    <link rel="canonical" href="https://kithunugee.netlify.app/">
+
+    <!-- 🎨 Theme -->
+    <meta name="theme-color" content="#f0f4ff">
+
+    <!-- 🌍 Open Graph (No Image) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kithunugee.netlify.app/">
+    <meta property="og:title" content="කිතුණු ගී 🎼 | විශ්වීය බැති ගී එකතුව">
+    <meta property="og:description"
+        content="ලොව පුරා විසිරී ඇති සියලුම කිතුණු ගීතිකා එකම වහලක් යටින්. දේශ සීමා නැති නැමදුම් කලාව.">
+    <meta property="og:site_name" content="කිතුණු ගී 🎼">
+
+    <!-- 🐦 Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="කිතුණු ගී 🎼">
+    <meta name="twitter:description" content="සියලුම කිතුණු ගීතිකා සහ ප්‍රශංසා ගී එකතුව. ලොවම යා කරන එකම හඬ.">
+
+    <!-- ⚡ Performance (Fonts Optimized) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Maname&display=swap"
+        rel="stylesheet">
+
+    <!-- 🎨 Icons -->
+    <link rel="icon" type="image/png" href="assets/logo-dark.png">
+
+    <!-- 🎵 Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- 🔥 Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js">
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js">
+    </script>
+
+    <!-- 📊 Structured Data (SEO BOOST) -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "MusicWebsite",
+            "name": "කිතුණු ගී",
+            "url": "https://kithunugee.netlify.app/",
+            "description": "Sinhala Christian songs and worship collection",
+            "inLanguage": "si-LK"
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg: #f0f4ff;
+            --bg2: #e8eeff;
+            --surface: #ffffff;
+            --surface2: #f7f9ff;
+            --border: #dde4f5;
+            --border2: #c8d3ef;
+            --blue: #1e4a9a;
+            --blue-mid: #2563eb;
+            --blue-soft: #eff3ff;
+            --blue-pale: #dbeafe;
+            --text: #0f1e3d;
+            --text-mid: #3a4f7a;
+            --text-muted: #7a8fb5;
+            --red-bg: #fff1f1;
+            --red: #c0392b;
+            --green: #16a34a;
+            --shadow-sm: 0 2px 8px rgba(30, 74, 154, 0.07);
+            --shadow-md: 0 8px 28px rgba(30, 74, 154, 0.11);
+            --shadow-lg: 0 20px 56px rgba(30, 74, 154, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 50% at 50% -5%, rgba(100, 140, 255, 0.13) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 90% 90%, rgba(30, 74, 154, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 35% 35% at 5% 70%, rgba(99, 126, 220, 0.07) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5rem;
+        }
+
+        /* ══ NAVBAR ══ */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 0;
+            border-bottom: 1px solid var(--border);
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .nav-logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(30, 74, 154, 0.28);
+            flex-shrink: 0;
+        }
+
+        .nav-title {
+            font-family: 'Maname', serif;
+            font-size: 1.3rem;
+            color: var(--blue);
+            line-height: 3;
+        }
+
+        .nav-subtitle {
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            margin-top: 3px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .nav-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-pale);
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.67rem;
+            color: var(--blue-mid);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        /* ADMIN BUTTON IN NAVBAR */
+        .admin-login-section {
+            position: relative;
+        }
+
+        .admin-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            padding: 0.52rem 1.1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--blue);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+            white-space: nowrap;
+        }
+
+        .admin-toggle:hover {
+            background: var(--blue-soft);
+            border-color: var(--blue-mid);
+            box-shadow: var(--shadow-md);
+        }
+
+        .shield-icon {
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.62rem;
+        }
+
+        .admin-login-panel {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1.2rem;
+            padding: 1.4rem;
+            box-shadow: var(--shadow-lg);
+            width: 282px;
+            z-index: 500;
+            display: none;
+        }
+
+        .admin-login-panel.show {
+            display: block;
+        }
+
+        .panel-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .panel-title i {
+            color: var(--blue-mid);
+        }
+
+        .admin-login-panel input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.88rem;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .admin-login-panel input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .admin-login-panel input:focus {
+            outline: none;
+            border-color: var(--blue-mid);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .admin-login-panel button {
+            width: 100%;
+            padding: 0.72rem;
+            background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.88rem;
+            font-family: 'Inter', sans-serif;
+            transition: opacity 0.2s;
+        }
+
+        .admin-login-panel button:hover {
+            opacity: 0.88;
+        }
+
+        .change-password-link {
+            display: block;
+            text-align: center;
+            margin-top: 0.8rem;
+            font-size: 0.7rem;
+            color: var(--blue-mid);
+            cursor: pointer;
+            text-decoration: underline;
+            opacity: 0.75;
+        }
+
+        /* ══ HERO ══ */
+        .hero {
+            text-align: center;
+            padding: 2.5rem 1rem 3.5rem;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-pale);
+            padding: 0.38rem 1rem;
+            border-radius: 30px;
+            font-size: 0.68rem;
+            color: var(--blue-mid);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Maname', serif;
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 400;
+            line-height: 1.6;
+            background: linear-gradient(150deg, #0f1e3d 0%, #1e4a9a 55%, #2563eb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.9rem;
+            animation: fadeUp 0.7s 0.08s ease both;
+        }
+
+        .hero-sub {
+            font-size: 0.97rem;
+            color: var(--text-muted);
+            letter-spacing: 0.07em;
+            margin-bottom: 2.2rem;
+            animation: fadeUp 0.7s 0.15s ease both;
+        }
+
+        .hero-divider {
+            width: 70px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--blue-mid), transparent);
+            margin: 0 auto 2.4rem;
+            animation: fadeUp 0.7s 0.2s ease both;
+        }
+
+        .hero-stats {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+            padding: 0.85rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            animation: fadeUp 0.7s 0.25s ease both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 1.4rem;
+        }
+
+        .stat-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--blue);
+            font-family: 'Maname', serif;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.61rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 3px;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 36px;
+            background: var(--border);
+        }
+
+        /* ══ ADMIN PANEL ══ */
+        .admin-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1.6rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2.5rem;
+            padding: 1.8rem 2rem;
+        }
+
+        .admin-panel.hidden {
+            display: none;
+        }
+
+        .admin-panel h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text);
+        }
+
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            flex: 1 1 200px;
+            min-width: 180px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--blue);
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.72rem 1rem;
+            border-radius: 0.9rem;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--blue-mid);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .btn {
+            border: none;
+            font-weight: 700;
+            padding: 0.72rem 1.8rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+            color: white;
+            box-shadow: 0 4px 16px rgba(30, 74, 154, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(30, 74, 154, 0.32);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border2);
+            color: var(--text-mid);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue-mid);
+            color: var(--blue);
+            background: var(--blue-soft);
+        }
+
+        .logout-btn {
+            background: var(--surface2);
+            color: var(--text-mid);
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.78rem;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: var(--red-bg);
+        }
+
+        .change-password-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .change-password-section h3 {
+            font-size: 0.88rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-mid);
+        }
+
+        .change-password-section input {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ══ SEARCH & FILTER ══ */
+        .search-filter-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1.4rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-wrapper {
+            flex: 2;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--blue-mid);
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        .search-wrapper input {
+            padding-left: 2.6rem;
+            border-radius: 2rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-chip {
+            padding: 0.42rem 1rem;
+            border-radius: 2rem;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: var(--text-mid);
+            transition: all 0.2s;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--blue-mid);
+            color: var(--blue);
+            background: var(--blue-soft);
+        }
+
+        .filter-chip.active {
+            background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 3px 10px rgba(30, 74, 154, 0.22);
+        }
+
+        .sort-select {
+            padding: 0.42rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            min-width: 130px;
+        }
+
+        .result-count {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* ══ HYMNS GRID ══ */
+        .hymns-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* ══ HYMN CARD ══ */
+        .hymn-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1.6rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .hymn-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), var(--blue-mid));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .hymn-card:hover::before {
+            opacity: 1;
+        }
+
+        .hymn-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border2);
+        }
+
+        .card-header {
+            padding: 1.3rem 1.5rem 0.8rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(to bottom, var(--surface2), var(--surface));
+        }
+
+        .card-header-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .hymn-title {
+            font-family: 'Maname', serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.35;
+        }
+
+        .hymn-lang {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.62rem;
+            font-weight: 700;
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-pale);
+            padding: 0.2rem 0.65rem;
+            border-radius: 30px;
+            color: var(--blue);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .youtube-link {
+            margin: 0.7rem 1.5rem 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            padding: 0.33rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.71rem;
+            color: #c2410c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .youtube-link:hover {
+            background: #ffedd5;
+        }
+
+        .lyrics-preview {
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            color: #4a5b6e;
+            max-height: 76px;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Maname', serif;
+            line-height: 1.65;
+        }
+
+        .lyrics-preview::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            background: linear-gradient(transparent, var(--surface));
+        }
+
+        .card-actions {
+            padding: 0.8rem 1.5rem 1.2rem;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border);
+            background: var(--surface2);
+        }
+
+        .action-btn {
+            font-size: 0.72rem;
+            padding: 0.38rem 0.9rem;
+            border-radius: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-mid);
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .action-btn:hover {
+            border-color: var(--blue-mid);
+            color: var(--blue);
+            background: var(--blue-soft);
+        }
+
+        .admin-action-btn {
+            background: var(--red-bg);
+            border-color: #fecaca;
+            color: var(--red);
+        }
+
+        .admin-action-btn:hover {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        /* ══ EMPTY / LOADING ══ */
+        .empty-state,
+        .loading-state {
+            text-align: center;
+            grid-column: 1/-1;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+        }
+
+        .loading-state i {
+            margin-right: 8px;
+            color: var(--blue-mid);
+        }
+
+        /* ══ MODAL ══ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 20, 50, 0.45);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.22s;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            max-width: 660px;
+            width: 92%;
+            max-height: 88vh;
+            border-radius: 2rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 40px 80px rgba(10, 20, 50, 0.22), var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: 1.6rem 1.8rem 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-shrink: 0;
+            background: var(--surface2);
+        }
+
+        .modal-title-section h3 {
+            font-family: 'Maname', serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .modal-lang-badge {
+            display: inline-block;
+            font-size: 0.66rem;
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-pale);
+            padding: 0.2rem 0.75rem;
+            border-radius: 30px;
+            margin-top: 0.5rem;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .close-modal:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: var(--red-bg);
+        }
+
+        .modal-lyrics-full {
+            padding: 1.6rem 1.8rem;
+            white-space: pre-line;
+            line-height: 1.9;
+            font-size: 1.2rem;
+            color: #4a5b6e;
+            overflow-y: auto;
+            flex: 1;
+            font-family: 'Maname', serif;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.8rem 1.6rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            flex-shrink: 0;
+            background: var(--surface2);
+        }
+
+        .share-btn {
+            padding: 0.48rem 1rem;
+            border-radius: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-mid);
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .share-btn:hover {
+            border-color: var(--blue-mid);
+            color: var(--blue);
+            background: var(--blue-soft);
+        }
+
+        /* ══ FOOTER ══ */
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        footer strong {
+            color: var(--blue);
+        }
+
+        /* ══ TOAST ══ */
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text);
+            color: white;
+            padding: 0.7rem 1.6rem;
+            border-radius: 3rem;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border2);
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .app-wrapper {
+                padding: 0 1rem 3rem;
+            }
+
+            .hero {
+                padding: 3rem 0.5rem 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                padding: 0.7rem 1.2rem;
+            }
+
+            .stat-item {
+                padding: 0 0.9rem;
+            }
+
+            .hymns-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-badge {
+                display: none;
+            }
+
+            .admin-toggle span.label {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-wrapper">
+
+        <!-- ══ NAVBAR ══ -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-music" style="font-size:1.5rem"></i>
+
+                <div>
+                    <div class="nav-title">කිතුණු ගී</div>
+                    <div class="nav-subtitle">Sinhala &amp; English Worship Hymns</div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <div class="nav-badge">
+                    <i class="fas fa-globe" style="font-size:0.58rem"></i>
+                    Live Cloud · Sri Lanka
+                </div>
+
+                <!-- ADMIN LOGIN IN NAVBAR -->
+                <div class="admin-login-section">
+                    <div class="admin-toggle" id="adminToggleBtn">
+                        <div class="shield-icon"><i class="fas fa-user-shield"></i></div>
+                        <span class="label">Admin</span>
+                        <i class="fas fa-chevron-down" style="font-size:0.58rem;opacity:0.55"></i>
+                    </div>
+                    <div id="adminLoginPanel" class="admin-login-panel">
+                        <div class="panel-title"><i class="fas fa-lock"></i> Admin Access</div>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password">
+                        <button id="loginBtn">Login</button>
+                        <div class="change-password-link" id="showChangePasswordBtn">Change Password</div>
+                        <div id="changePasswordForm" style="display:none;margin-top:0.8rem">
+                            <input type="password" id="newPassword" placeholder="New password">
+                            <input type="password" id="confirmPassword" placeholder="Confirm password"
+                                style="margin-top:0.5rem">
+                            <button id="changePasswordBtn"
+                                style="background:linear-gradient(135deg,#b07d2e,#d4a84b);margin-top:0.6rem">Update
+                                Password</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ══ HERO ══ -->
+        <div class="hero">
+            <div class="hero-eyebrow">
+                <i class="fas fa-music" style="font-size:0.6rem"></i>
+                සිංහල · English · Worship Hymns
+            </div>
+
+            <h1>කිතුණු ගී</h1>
+
+            <p class="hero-sub">සිංහල · English · සමිඳු පසසන ලෝකීය බැති ගී එකතුව</p>
+
+            <div class="hero-divider"></div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-num" id="totalCount">—</div>
+                    <div class="stat-label">Total Hymns</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-num" id="sinhalaCount">—</div>
+                    <div class="stat-label">සිංහල</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-num" id="englishCount">—</div>
+                    <div class="stat-label">English</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ ADMIN PANEL ══ -->
+        <div id="adminPanel" class="admin-panel hidden">
+            <h2>
+                <span><i class="fas fa-plus-circle" style="color:var(--blue-mid)"></i> <span id="formTitle">Add New
+                        Hymn</span></span>
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="hymnTitle" placeholder="e.g., Desata kandukare - දෙසට කඳුකරේ">
+                </div>
+                <div class="form-group">
+                    <label>Language</label>
+                    <select id="hymnLang">
+                        <option value="Sinhala">🇱🇰 සිංහල</option>
+                        <option value="English">🇬🇧 English</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>YouTube Link</label>
+                    <input type="url" id="youtubeUrl" placeholder="https://youtube.com/watch?v=...">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Lyrics</label>
+                <textarea id="lyricsText" rows="4" placeholder="Enter full lyrics with line breaks..."></textarea>
+            </div>
+            <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:1rem">
+                <button class="btn btn-primary" id="saveHymnBtn"><i class="fas fa-save"></i> Save Hymn</button>
+                <button class="btn btn-outline" id="cancelEditBtn"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+            <input type="hidden" id="editId" value="">
+        </div>
+
+        <!-- ══ SEARCH & FILTER ══ -->
+        <div class="search-filter-section">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by title or lyrics...">
+            </div>
+            <div class="filter-group">
+                <button class="filter-chip active" data-filter="all">🎵 All</button>
+                <button class="filter-chip" data-filter="Sinhala">🇱🇰 සිංහල</button>
+                <button class="filter-chip" data-filter="English">🇬🇧 English</button>
+                <select id="sortOrder" class="sort-select">
+                    <option value="alphabetical-asc">A–Z (Title)</option>
+                    <option value="alphabetical-desc">Z–A (Title)</option>
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+            <div class="result-count" id="resultCount">0 hymns</div>
+        </div>
+
+        <!-- ══ HYMNS GRID ══ -->
+        <div id="hymnsGrid" class="hymns-container">
+            <div class="loading-state"><i class="fas fa-spinner fa-pulse"></i> Loading hymns from cloud...</div>
+        </div>
+
+        <footer>
+            <i class="fas fa-database" style="color:var(--blue-mid);opacity:0.45;margin-right:6px"></i>
+            🇱🇰 © 2026 <a href="https://influxyn.online/" style="text-decoration: none;"><strong>INFLUXYN</strong></a> by YAGI Influx Solutions. All Rights Reserved. &nbsp;<strong>කිතුණු ගී 🎼</strong>
+        </footer>
+    </div>
+
+    <!-- ══ MODAL ══ -->
+    <div id="lyricModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title-section">
+                    <h3 id="modalTitle">Hymn Title</h3>
+                    <span class="modal-lang-badge" id="modalLang">Sinhala</span>
+                </div>
+                <button class="close-modal" id="closeModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-lyrics-full" id="modalLyrics"></div>
+            <div class="modal-footer">
+                <button id="copyLyricsBtn" class="share-btn"><i class="fas fa-copy"></i> Copy Lyrics</button>
+                <button id="whatsappShareBtn" class="share-btn" style="color:var(--green)"><i
+                        class="fab fa-whatsapp"></i> WhatsApp</button>
+                <button id="twitterShareBtn" class="share-btn" style="color:#2563eb"><i class="fab fa-twitter"></i>
+                    Share</button>
+                <a id="modalYoutubeLink" href="#" target="_blank" class="share-btn" style="color:#c2410c"><i
+                        class="fab fa-youtube"></i> Watch</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastMsg" class="toast-message"></div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyC0dS7ed7hABDdh9_iigwKNZ2aN9Lju9tM",
+            authDomain: "hymns-45509.firebaseapp.com",
+            databaseURL: "https://hymns-45509-default-rtdb.asia-southeast1.firebasedatabase.app/",
+            projectId: "hymns-45509",
+            storageBucket: "hymns-45509.firebasestorage.app",
+            messagingSenderId: "1070186311494",
+            appId: "1:1070186311494:web:54218873a9037617a7ff47"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        const hymnsRef = database.ref('hymns');
+        const adminRef = database.ref('admin');
+
+        let hymnsArray = [],
+            currentFilter = "all",
+            searchQuery = "",
+            currentSort = "alphabetical-asc",
+            currentModalHymn = null,
+            isAdmin = false,
+            editMode = false,
+            currentEditKey = null;
+
+        const hymnsGrid = document.getElementById("hymnsGrid"),
+            adminPanel = document.getElementById("adminPanel"),
+            adminToggleBtn = document.getElementById("adminToggleBtn"),
+            adminLoginPanel = document.getElementById("adminLoginPanel"),
+            loginBtn = document.getElementById("loginBtn"),
+            logoutBtn = document.getElementById("logoutBtn"),
+            adminPassword = document.getElementById("adminPassword"),
+            saveBtn = document.getElementById("saveHymnBtn"),
+            cancelBtn = document.getElementById("cancelEditBtn"),
+            hymnTitleInput = document.getElementById("hymnTitle"),
+            hymnLangSelect = document.getElementById("hymnLang"),
+            youtubeUrlInput = document.getElementById("youtubeUrl"),
+            lyricsTextarea = document.getElementById("lyricsText"),
+            editIdField = document.getElementById("editId"),
+            formTitleSpan = document.getElementById("formTitle"),
+            searchInput = document.getElementById("searchInput"),
+            resultCount = document.getElementById("resultCount"),
+            sortSelect = document.getElementById("sortOrder"),
+            showChangePasswordBtn = document.getElementById("showChangePasswordBtn"),
+            changePasswordForm = document.getElementById("changePasswordForm"),
+            changePasswordBtn = document.getElementById("changePasswordBtn"),
+            newPasswordInput = document.getElementById("newPassword"),
+            confirmPasswordInput = document.getElementById("confirmPassword");
+
+        function showToast(msg) { const t = document.getElementById("toastMsg");
+            t.textContent = msg;
+            t.style.opacity = "1";
+            setTimeout(() => t.style.opacity = "0", 2200); }
+
+        async function copyToClipboard(text) { try { await navigator.clipboard.writeText(text);
+                showToast("📋 Copied!"); } catch { alert("Copy manually"); } }
+
+        function initializeAdminPassword() { adminRef.child('password').once('value', s => { if (!s.exists())
+                adminRef.child('password').set('admin123'); }); }
+
+        async function verifyAdminPassword(pw) { try { const s = await adminRef.child('password').once('value');
+                return pw === s.val(); } catch { return false; } }
+
+        async function updateAdminPassword(np) {
+            if (!np || np.length < 4) { showToast("Min 4 characters");
+                return false; }
+            try { await adminRef.child('password').set(np);
+                showToast("✅ Password updated!");
+                return true; } catch { showToast("❌ Failed");
+                return false; }
+        }
+
+        function updateStats() {
+            document.getElementById('totalCount').textContent = hymnsArray.length;
+            document.getElementById('sinhalaCount').textContent = hymnsArray.filter(h => h.language === 'Sinhala')
+                .length;
+            document.getElementById('englishCount').textContent = hymnsArray.filter(h => h.language === 'English')
+                .length;
+        }
+
+        function loadHymns() {
+            hymnsGrid.innerHTML =
+                '<div class="loading-state"><i class="fas fa-spinner fa-pulse"></i> Loading hymns from cloud...</div>';
+            hymnsRef.on('value', snap => {
+                hymnsArray = [];
+                const data = snap.val();
+                if (data) Object.keys(data).forEach(k => hymnsArray.push({ id: k, ...data[k] }));
+                updateStats();
+                renderHymns();
+            });
+        }
+
+        function openModal(hymn) {
+            currentModalHymn = hymn;
+            document.getElementById("modalTitle").textContent = hymn.title;
+            document.getElementById("modalLang").textContent =
+                `${hymn.language==="Sinhala"?"🇱🇰":"🇬🇧"} ${hymn.language}`;
+            document.getElementById("modalLyrics").textContent = hymn.lyrics;
+            const yt = document.getElementById("modalYoutubeLink");
+            if (hymn.youtubeLink?.trim()) { yt.href = hymn.youtubeLink;
+                yt.style.display = "inline-flex"; } else yt.style.display = "none";
+            document.getElementById("lyricModal").classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() { document.getElementById("lyricModal").classList.remove("active");
+            document.body.style.overflow = ""; }
+
+        function resetForm() {
+            hymnTitleInput.value = "";
+            hymnLangSelect.value = "Sinhala";
+            youtubeUrlInput.value = "";
+            lyricsTextarea.value = "";
+            editIdField.value = "";
+            formTitleSpan.textContent = "Add New Hymn";
+            editMode = false;
+            currentEditKey = null;
+        }
+
+        function editHymn(hymn) {
+            editMode = true;
+            currentEditKey = hymn.id;
+            hymnTitleInput.value = hymn.title;
+            hymnLangSelect.value = hymn.language;
+            youtubeUrlInput.value = hymn.youtubeLink || "";
+            lyricsTextarea.value = hymn.lyrics;
+            editIdField.value = hymn.id;
+            formTitleSpan.textContent = "Edit Hymn";
+            adminPanel.classList.remove("hidden");
+            adminPanel.scrollIntoView({ behavior: "smooth" });
+        }
+
+        async function saveHymn() {
+            const title = hymnTitleInput.value.trim(),
+                lang = hymnLangSelect.value,
+                youtube = youtubeUrlInput.value.trim(),
+                lyrics = lyricsTextarea.value.trim();
+            if (!title || !lyrics) { showToast("Please fill Title and Lyrics");
+                return; }
+            const data = { title, language: lang, lyrics, youtubeLink: youtube };
+            if (!editMode) data.createdAt = Date.now();
+            try {
+                if (editMode && currentEditKey) { await hymnsRef.child(currentEditKey).update(data);
+                    showToast("✅ Hymn updated!"); } else { await hymnsRef.push(data);
+                    showToast("✅ Hymn added!"); }
+                resetForm();
+                adminPanel.classList.add("hidden");
+            } catch { showToast("❌ Error saving hymn"); }
+        }
+
+        async function deleteHymn(key) {
+            if (!confirm("Delete this hymn?")) return;
+            try { await hymnsRef.child(key).remove();
+                showToast("🗑️ Hymn deleted"); } catch { showToast("❌ Error deleting"); }
+        }
+
+        function escapeHtml(str) { if (!str) return '';
+            return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m] || m)); }
+
+        function renderHymns() {
+            let filtered = [...hymnsArray];
+            if (currentFilter !== "all") filtered = filtered.filter(h => h.language === currentFilter);
+            if (searchQuery) { const q = searchQuery.toLowerCase();
+                filtered = filtered.filter(h => h.title.toLowerCase().includes(q) || h.lyrics.toLowerCase()
+                .includes(q)); }
+            if (currentSort === "alphabetical-asc") filtered.sort((a, b) => a.title.localeCompare(b.title));
+            if (currentSort === "alphabetical-desc") filtered.sort((a, b) => b.title.localeCompare(a.title));
+            if (currentSort === "newest") filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            if (currentSort === "oldest") filtered.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+            resultCount.textContent = `${filtered.length} hymn${filtered.length!==1?'s':''}`;
+
+            if (!filtered.length) {
+                hymnsGrid.innerHTML =
+                    `<div class="empty-state"><i class="fas fa-music" style="font-size:2rem;color:var(--blue-mid);opacity:0.3;display:block;margin-bottom:1rem"></i>No hymns found. ${isAdmin?'Use admin panel to add hymns!':'Check back later.'}</div>`;
+                return;
+            }
+
+            let html = "";
+            filtered.forEach((hymn, i) => {
+                const li = hymn.language === "Sinhala" ? "🇱🇰" : "🇬🇧";
+                const prev = hymn.lyrics.split('\n').slice(0, 3).join('\n').substring(0, 120);
+                const yt = hymn.youtubeLink?.trim() ?
+                    `<a href="${hymn.youtubeLink}" target="_blank" class="youtube-link" onclick="event.stopPropagation()"><i class="fab fa-youtube"></i> Watch on YouTube</a>` :
+                    '';
+                const ab = isAdmin ?
+                    `<button class="action-btn edit-btn" data-key="${hymn.id}"><i class="fas fa-edit"></i> Edit</button><button class="action-btn admin-action-btn delete-btn" data-key="${hymn.id}"><i class="fas fa-trash-alt"></i> Delete</button>` :
+                    '';
+                html += `
+            <div class="hymn-card" data-key="${hymn.id}" style="animation-delay:${i*0.04}s">
+                <div class="card-header">
+                    <div class="card-header-top">
+                        <div class="hymn-title">${escapeHtml(hymn.title)}</div>
+                        <div class="hymn-lang">${li} ${escapeHtml(hymn.language)}</div>
+                    </div>
+                </div>
+                ${yt}
+                <div class="lyrics-preview">${escapeHtml(prev).replace(/\n/g,'<br>')}...</div>
+                <div class="card-actions">
+                    <button class="action-btn view-full-btn" data-key="${hymn.id}"><i class="fas fa-expand-alt"></i> Full Lyrics</button>
+                    <button class="action-btn copy-preview-btn" data-key="${hymn.id}"><i class="fas fa-copy"></i> Copy</button>
+                    ${ab}
+                </div>
+            </div>`;
+            });
+            hymnsGrid.innerHTML = html;
+
+            hymnsGrid.querySelectorAll('.view-full-btn').forEach(b => b.addEventListener('click', e => {
+                e.stopPropagation();
+                const h = hymnsArray.find(h => h.id === b.dataset.key);
+                if (h) openModal(h);
+            }));
+            hymnsGrid.querySelectorAll('.copy-preview-btn').forEach(b => b.addEventListener('click', async e => {
+                e.stopPropagation();
+                const h = hymnsArray.find(h => h.id === b.dataset.key);
+                if (h) await copyToClipboard(`${h.title}\n\n${h.lyrics.substring(0,300)}...`);
+            }));
+            if (isAdmin) {
+                hymnsGrid.querySelectorAll('.edit-btn').forEach(b => b.addEventListener('click', e => {
+                    e.stopPropagation();
+                    const h = hymnsArray.find(h => h.id === b.dataset.key);
+                    if (h) editHymn(h);
+                }));
+                hymnsGrid.querySelectorAll('.delete-btn').forEach(b => b.addEventListener('click', e => {
+                    e.stopPropagation();
+                    deleteHymn(b.dataset.key);
+                }));
+            }
+            hymnsGrid.querySelectorAll('.hymn-card').forEach(card => card.addEventListener('click', e => {
+                if (!e.target.closest('.action-btn') && !e.target.closest('.youtube-link')) {
+                    const h = hymnsArray.find(h => h.id === card.dataset.key);
+                    if (h) openModal(h);
+                }
+            }));
+        }
+
+        adminToggleBtn.addEventListener("click", e => { e.stopPropagation();
+            adminLoginPanel.classList.toggle('show'); });
+        loginBtn.addEventListener("click", async () => {
+            if (await verifyAdminPassword(adminPassword.value)) {
+                isAdmin = true;
+                adminPanel.classList.remove("hidden");
+                adminLoginPanel.classList.remove("show");
+                adminPassword.value = "";
+                showToast("🔓 Welcome Admin!");
+                renderHymns();
+            } else { alert("Wrong password!"); }
+        });
+        logoutBtn.addEventListener("click", () => { isAdmin = false;
+            adminPanel.classList.add("hidden");
+            resetForm();
+            showToast("Logged out");
+            renderHymns(); });
+        saveBtn.addEventListener("click", saveHymn);
+        cancelBtn.addEventListener("click", () => { resetForm();
+            adminPanel.classList.add("hidden"); });
+        document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+        document.getElementById("lyricModal").addEventListener("click", e => { if (e.target === document.getElementById(
+                "lyricModal")) closeModal(); });
+        showChangePasswordBtn.addEventListener("click", () => { changePasswordForm.style.display = changePasswordForm
+                .style.display === "block" ? "none" : "block"; });
+        changePasswordBtn.addEventListener("click", async () => {
+            const np = newPasswordInput.value,
+                cp = confirmPasswordInput.value;
+            if (!np) { showToast("Enter a new password");
+                return; }
+            if (np !== cp) { showToast("Passwords do not match");
+                return; }
+            const ok = await updateAdminPassword(np);
+            if (ok) { newPasswordInput.value = "";
+                confirmPasswordInput.value = "";
+                changePasswordForm.style.display = "none"; }
+        });
+        searchInput.addEventListener("input", e => { searchQuery = e.target.value;
+            renderHymns(); });
+        sortSelect.addEventListener("change", e => { currentSort = e.target.value;
+            renderHymns(); });
+        document.querySelectorAll(".filter-chip").forEach(chip => chip.addEventListener("click", () => {
+            document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+            chip.classList.add("active");
+            currentFilter = chip.dataset.filter;
+            renderHymns();
+        }));
+        document.getElementById("copyLyricsBtn").addEventListener("click", async () => { if (currentModalHymn) await
+                copyToClipboard(`${currentModalHymn.title}\n\n${currentModalHymn.lyrics}`); });
+        document.getElementById("whatsappShareBtn").addEventListener("click", () => { if (currentModalHymn) window.open(
+                `https://wa.me/?text=${encodeURIComponent(`${currentModalHymn.title}\n\n${currentModalHymn.lyrics.substring(0,500)}`)}`,
+                '_blank'); });
+        document.getElementById("twitterShareBtn").addEventListener("click", () => { if (currentModalHymn) window.open(
+                `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${currentModalHymn.title}\n\n${currentModalHymn.lyrics.substring(0,200)}...`)}`,
+                '_blank'); });
+        adminPassword.addEventListener("keypress", e => { if (e.key === "Enter") loginBtn.click(); });
+        document.addEventListener("click", e => {
+            if (!adminToggleBtn.contains(e.target) && !adminLoginPanel.contains(e.target)) {
+                adminLoginPanel.classList.remove("show");
+                changePasswordForm.style.display = "none";
+            }
+        });
+
+        initializeAdminPassword();
+        loadHymns();
+    </script>
+</body>
+
+</html>
